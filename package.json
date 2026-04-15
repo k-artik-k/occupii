@@ -1,0 +1,14 @@
+{
+  "name": "occupii",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal grid-based territory control game for the web with a Node and WebSocket backend.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

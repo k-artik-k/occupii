@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCCUPII</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sheet sheet-left">
+        <div class="sheet-block brand-block">
+          <p class="tiny-label">territory control</p>
+          <h1>OCCUPII</h1>
+          <p class="status-copy" id="statusCopy">stand by</p>
+        </div>
+
+        <div class="sheet-block room-block">
+          <div class="room-head">
+            <div>
+              <p class="tiny-label">room</p>
+              <div class="room-code-row">
+                <strong id="roomCodeText">----</strong>
+                <button class="ghost-button" id="copyCodeButton" type="button">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <span class="badge" id="connectionBadge">Offline</span>
+          </div>
+
+          <div class="room-mini-grid">
+            <div class="mini-cell">
+              <span>Mode</span>
+              <strong id="modeText">-</strong>
+            </div>
+            <div class="mini-cell">
+              <span>Status</span>
+              <strong id="statusText">Offline</strong>
+            </div>
+            <div class="mini-cell">
+              <span>Match</span>
+              <strong id="matchText">0</strong>
+            </div>
+            <div class="mini-cell">
+              <span>Players</span>
+              <strong id="playerCountText">0/0</strong>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-button" id="startButton" type="button">
+              Start
+            </button>
+            <button class="ghost-button" id="leaveButton" type="button">
+              Leave
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet-block">
+          <div class="block-head">
+            <p class="tiny-label">players</p>
+          </div>
+          <div class="leaderboard" id="leaderboard"></div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="hud-row">
+          <button class="icon-button mobile-only" id="mobileMenuButton" type="button">
+            Menu
+          </button>
+          <div class="hud-chip" id="heroStatus">Ready</div>
+          <div class="hud-chip timer-chip" id="timerText">03:00</div>
+          <div class="hud-chip mono" id="viewRoomText">No room</div>
+          <div class="hud-actions">
+            <button class="icon-button" id="themeButton" type="button">
+              Dark
+            </button>
+            <button class="icon-button" id="soundButton" type="button">
+              Sound On
+            </button>
+          </div>
+        </div>
+
+        <div class="arena-shell" id="arenaFrame">
+          <canvas id="arenaCanvas"></canvas>
+
+          <div class="arena-overlay-top">
+            <div class="booster-dock" id="boosterDock"></div>
+          </div>
+
+          <div class="canvas-overlay">
+            <section class="overlay-card" id="entryCard">
+              <div class="overlay-top">
+                <p class="tiny-label">play</p>
+                <h2>Occupy the grid</h2>
+              </div>
+
+              <label class="field">
+                <span>Name</span>
+                <input id="nameInput" maxlength="18" placeholder="Player" />
+              </label>
+
+              <div class="mode-toggle">
+                <button class="mode-button active" data-mode="single" type="button">
+                  Solo
+                </button>
+                <button class="mode-button" data-mode="multi" type="button">
+                  Room
+                </button>
+              </div>
+
+              <div class="form-pane" id="singleOptions">
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Difficulty</span>
+                    <select id="difficultySelect">
+                      <option value="easy">Easy</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Bots</span>
+                    <select id="botCountSelect">
+                      <option value="1">1</option>
+                      <option value="2" selected>2</option>
+                      <option value="3">3</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Time</span>
+                    <select id="singleDurationSelect">
+                      <option value="60000">1 min</option>
+                      <option value="120000">2 min</option>
+                      <option value="180000" selected>3 min</option>
+                      <option value="300000">5 min</option>
+                    </select>
+                  </label>
+                </div>
+
+                <button class="primary-button wide-button" id="startSingleButton" type="button">
+                  Start Solo
+                </button>
+              </div>
+
+              <div class="form-pane hidden" id="multiOptions">
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Size</span>
+                    <select id="roomSizeSelect">
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4" selected>4</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Code</span>
+                    <input id="roomCodeInput" maxlength="4" placeholder="ABCD" />
+                  </label>
+
+                  <label class="field">
+                    <span>Time</span>
+                    <select id="multiDurationSelect">
+                      <option value="60000">1 min</option>
+                      <option value="120000">2 min</option>
+                      <option value="180000" selected>3 min</option>
+                      <option value="300000">5 min</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="action-row">
+                  <button class="primary-button" id="createRoomButton" type="button">
+                    Create
+                  </button>
+                  <button class="ghost-button" id="joinRoomButton" type="button">
+                    Join
+                  </button>
+                </div>
+              </div>
+
+              <p class="notice-line" id="entryNotice">connecting...</p>
+            </section>
+
+            <section class="overlay-card hidden compact-card" id="stateCard">
+              <p class="tiny-label" id="stateKicker">room</p>
+              <h2 id="stateTitle">Ready</h2>
+              <p class="notice-line" id="stateBody"></p>
+              <div class="action-row">
+                <button class="primary-button" id="statePrimaryButton" type="button">
+                  Start
+                </button>
+                <button class="ghost-button" id="stateSecondaryButton" type="button">
+                  Leave
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <aside class="sheet sheet-right">
+        <div class="sheet-block">
+          <div class="block-head">
+            <p class="tiny-label">match</p>
+          </div>
+          <div class="info-grid" id="infoGrid"></div>
+          <p class="powers-line">
+            Dash gives a short double-step boost, Burst instantly claims a small zone, and +Time adds a few seconds to the clock.
+          </p>
+        </div>
+
+        <div class="sheet-block feed-block">
+          <div class="block-head">
+            <p class="tiny-label">feed</p>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
