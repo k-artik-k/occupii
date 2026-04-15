@@ -399,9 +399,9 @@ setInterval(() => {
   }
 }, GAME_CONFIG.tickMs);
 
-const port = Number(process.env.PORT ?? 3000);
-const host = process.env.HOST ?? "127.0.0.1";
 
-server.listen(port, host, () => {
-  console.log(`OCCUPII listening on http://${host}:${port}`);
+const port = Number(process.env.PORT ?? 3000);
+
+server.listen(port, () => {
+  console.log(`OCCUPII server running on port ${port}`);
 });
